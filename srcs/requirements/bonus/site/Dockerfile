@@ -1,7 +1,7 @@
 FROM alpine:3.23
 
 # Install curl & bash for nvm install
-RUN apk update && apk upgrade && apk --no-cache add node npm
+RUN apk update && apk upgrade && apk add --no-cache nodejs npm
 # Make working dir
 RUN mkdir -p /app
 WORKDIR /app
