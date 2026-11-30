@@ -31,6 +31,7 @@ services:
       MARIADB_USER: ${DB_USER:?DB_USER is required}
       MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
       MARIADB_DATABASE: ${DB_NAME:?DB_NAME is required}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:''}
     build:
       context: ./requirements/mariadb/
       dockerfile: ./Dockerfile
