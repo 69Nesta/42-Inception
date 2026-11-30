@@ -1,2 +1,7 @@
 # Environments
 .env
+
+# Static site files
+node_modules
+dist
+
