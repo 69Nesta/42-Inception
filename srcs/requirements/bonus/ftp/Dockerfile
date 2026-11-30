@@ -2,7 +2,7 @@ FROM alpine:3.23
 
 RUN apk update && apk upgrade && apk add --no-cache proftpd proftpd-utils
 
-RUN mkdir -p /etc/proftpd/
+RUN mkdir -p /etc/proftpd/ /var/run/proftpd
 COPY ./conf/proftpd.conf /etc/proftpd/proftpd.conf
 
 RUN mkdir -p /opt/tools/
