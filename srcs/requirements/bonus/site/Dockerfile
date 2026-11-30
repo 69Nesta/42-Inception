@@ -5,7 +5,7 @@ RUN apk update && apk upgrade && apk --no-cache add curl bash
 
 # Install nvm to install node & npm
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.6/install.sh | bash
-RUN \. "$HOME/.nvm/nvm.sh"
+RUN sh "$HOME/.nvm/nvm.sh"
 RUN nvm install 26
 RUN node -v
 RUN npm -v
