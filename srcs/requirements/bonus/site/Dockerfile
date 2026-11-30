@@ -16,4 +16,4 @@ RUN npm run build
 
 # Run it
 EXPOSE 8080
-ENTRYPOINT [ "npx", "serve", "-p", "8080" ]
+ENTRYPOINT [ "npx", "serve", "-s", "dist", "-p", "8080" ]
