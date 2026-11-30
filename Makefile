@@ -14,7 +14,7 @@ start: $(VOLUMES)
 	@docker compose -f ./srcs/compose.yaml start $(ARGS)
 
 build:
-	@docker compose -f ./srcs/compose.yaml build $(ARGS)
+	@docker compose -f ./srcs/compose.yaml build $(ARGS) --no-cache
 
 down:
 	@docker compose -f ./srcs/compose.yaml down -v $(ARGS)
@@ -28,8 +28,8 @@ nuke: boom
 kvm:
 	@qemu-system-x86_64 \
 	-enable-kvm \
-	-m 3G \
-	-smp 2 \
+	-m 4G \
+	-smp 4 \
 	-cpu host \
 	-hda /sgoinfre/rpetit/inception/kvm.qcow2 \
 	-daemonize \
