@@ -21,3 +21,4 @@ https://www.npmjs.com/package/serve
 
 https://www.baeldung.com/linux/nginx-configuration-include-directive
 https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/
+https://forums.docker.com/t/healtcheck-command-curl-command-and-http-status-codes/138340
