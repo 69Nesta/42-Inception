@@ -83,7 +83,7 @@ services:
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "nc -z 127.0.0.1 9000 || exit 1" ]
-      interval: 1s
+      interval: 10s
       timeout: 10s
       retries: 3
       start_period: 30s
@@ -104,7 +104,7 @@ services:
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "redis-cli ping" ]
-      interval: 3s
+      interval: 10s
       timeout: 10s
       retries: 3
       start_period: 30s
@@ -138,7 +138,7 @@ services:
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080 >/dev/null || exit 1" ]
-      interval: 1s
+      interval: 10s
       timeout: 10s
       retries: 3
       start_period: 30s
