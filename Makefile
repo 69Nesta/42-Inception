@@ -45,6 +45,9 @@ re: down build up
 erase: nuke
 	rm -rf $(VOLUMES)
 
+poweroff: down
+	poweroff
+
 $(VOLUMES):
 	@mkdir -p $(VOLUMES)
 
