@@ -17,11 +17,15 @@ datadir=/var/lib/mysql
 socket=/run/mysqld/mysqld.sock
 EOF
 
+# Initialize mariadb
 if [ ! -d /var/lib/mysql/mysql ]; then
     echo -e "${MAGENTA}[INFO]${NC} MariaDB initialization (1/2)..."
     mariadb-install-db --user=mysql --datadir=/var/lib/mysql
 fi
+
+# Initialize mysql database
 if [ ! -f /var/lib/mysql/.initialized ]; then
+    echo -e "${MAGENTA}[INFO]${NC} MariaDB initialization (2/2)..."
     : "${MARIADB_DATABASE:?missing}" "${MARIADB_USER:?missing}" \
       "${MARIADB_PASSWORD:?missing}" "${MARIADB_ROOT_PASSWORD:?missing}"
 
@@ -32,6 +36,8 @@ if [ ! -f /var/lib/mysql/.initialized ]; then
     until mariadb-admin --socket=/run/mysqld/mysqld.sock ping --silent 2>/dev/null; do
         sleep 1
     done
+    echo -e "${MAGENTA}[INFO]${NC} MariaDB database : '$MARIADB_DATABASE'"
+    echo -e "${MAGENTA}[INFO]${NC} MariaDB user : '$MARIADB_USER'"
 
     if mariadb --socket=/run/mysqld/mysqld.sock -u root --skip-password -e "SELECT 1" >/dev/null 2>&1; then
         ROOT_AUTH="--skip-password"
@@ -50,6 +56,8 @@ FLUSH PRIVILEGES;
 EOF
 
     touch /var/lib/mysql/.initialized
+    echo -e "${MAGENTA}[INFO]${NC} MariaDB initialization done."
+
     mariadb-admin --socket=/run/mysqld/mysqld.sock -u root -p"$MARIADB_ROOT_PASSWORD" shutdown
     wait "$pid" || true
 fi
