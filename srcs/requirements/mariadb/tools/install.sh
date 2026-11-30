@@ -32,13 +32,19 @@ if [ ! -f /var/lib/mysql/.initialized ]; then
         sleep 1
     done
 
+    echo -e "${MAGENTA}[INFO]${NC} MariaDB database : '$MARIADB_DATABASE'"
+    echo -e "${MAGENTA}[INFO]${NC} MariaDB user : '$MARIADB_USER'"
+
     if mariadb -u root --skip-password -e "SELECT 1" >/dev/null 2>&1; then
         unset MYSQL_PWD
         ROOT_AUTH="--skip-password"
+        echo -e "${MAGENTA}[INFO]${NC} MariaDB root need to be changed..."
     else
         export MYSQL_PWD="$MARIADB_ROOT_PASSWORD"
         ROOT_AUTH=""
+        echo -e "${MAGENTA}[INFO]${NC} MariaDB root already changed !"
     fi
+
 
     mariadb -u root $ROOT_AUTH <<EOF
 CREATE DATABASE IF NOT EXISTS \`$MARIADB_DATABASE\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
