@@ -35,26 +35,15 @@ if [ ! -f /var/lib/mysql/.initialized ]; then
     echo -e "${MAGENTA}[INFO]${NC} MariaDB database : '$MARIADB_DATABASE'"
     echo -e "${MAGENTA}[INFO]${NC} MariaDB user : '$MARIADB_USER'"
 
-    if mariadb -u root --skip-password -e "SELECT 1" >/dev/null 2>&1; then
-        unset MYSQL_PWD
-        ROOT_AUTH="--skip-password"
-        echo -e "${MAGENTA}[INFO]${NC} MariaDB root need to be changed..."
-    else
-        export MYSQL_PWD="$MARIADB_ROOT_PASSWORD"
-        ROOT_AUTH=""
-        echo -e "${MAGENTA}[INFO]${NC} MariaDB root already changed !"
-    fi
-
-
-    mariadb -u root $ROOT_AUTH <<EOF
+    mariadb -u root --skip-password <<EOF
 CREATE DATABASE IF NOT EXISTS \`$MARIADB_DATABASE\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED BY '$MARIADB_ROOT_PASSWORD';
-GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
-ALTER USER 'root'@'localhost' IDENTIFIED BY '$MARIADB_ROOT_PASSWORD';
 CREATE USER IF NOT EXISTS '$MARIADB_USER'@'localhost' IDENTIFIED BY '$MARIADB_PASSWORD';
 CREATE USER IF NOT EXISTS '$MARIADB_USER'@'%' IDENTIFIED BY '$MARIADB_PASSWORD';
 GRANT ALL PRIVILEGES ON \`$MARIADB_DATABASE\`.* TO '$MARIADB_USER'@'localhost';
 GRANT ALL PRIVILEGES ON \`$MARIADB_DATABASE\`.* TO '$MARIADB_USER'@'%';
+CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED BY '$MARIADB_ROOT_PASSWORD';
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
+ALTER USER 'root'@'localhost' IDENTIFIED BY '$MARIADB_ROOT_PASSWORD';
 FLUSH PRIVILEGES;
 EOF
 
