@@ -6,7 +6,7 @@ services:
       dockerfile: ./Dockerfile
     volumes:
       - web_volume:/var/www/html:ro
-    restart: always
+    restart: unless-stopped
     healthcheck:
       test: nginx -t
       interval: 30s
@@ -37,7 +37,7 @@ services:
       dockerfile: ./Dockerfile
     volumes:
       - db_volume:/var/lib/mysql
-    restart: always
+    restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "mariadb-admin -p$DB_ROOT_PASSWORD ping --silent 2>/dev/null;"]
       interval: 10s
@@ -81,7 +81,7 @@ services:
       dockerfile: ./Dockerfile
     volumes:
       - web_volume:/var/www/html
-    restart: always
+    restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "nc -z 127.0.0.1 9000 || exit 1" ]
       interval: 10s
@@ -102,7 +102,7 @@ services:
     build:
       context: ./requirements/bonus/redis/
       dockerfile: ./Dockerfile
-    restart: always
+    restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "redis-cli ping" ]
       interval: 10s
@@ -123,7 +123,7 @@ services:
       dockerfile: ./Dockerfile
     volumes:
       - web_volume:/srv/ftp
-    restart: always
+    restart: unless-stopped
     ports:
       - "21:21"
       - "50000-50100:50000-50100"
@@ -151,7 +151,7 @@ services:
     build:
       context: ./requirements/bonus/adminer/
       dockerfile: ./Dockerfile
-    restart: always
+    restart: unless-stopped
     init: true
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8000 >/dev/null || exit 1" ]
@@ -163,6 +163,23 @@ services:
       - "8000:8000"
     networks:
       - inception_backend
+
+  netdata:
+    container_name: netdata
+    build:
+      context: ./requirements/bonus/netdata/
+      dockerfile: ./Dockerfile
+    cap_add:
+      - SYS_PTRACE
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /etc/os-release:/host/etc/os-release:ro
+    restart: unless-stopped
+    pid: host
+    ports:
+      - "19999:19999"
 
 volumes:
   web_volume:
