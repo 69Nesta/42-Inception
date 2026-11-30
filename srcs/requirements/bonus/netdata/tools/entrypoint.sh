@@ -1,1 +1,0 @@
-exec netdata -D -u netdata
