@@ -127,6 +127,17 @@ services:
     networks:
       - inception_backend
 
+  site:
+    container_name:
+    build:
+      context: ./requirements/bonus/site/
+      dockerfile: ./Dockerfile
+    restart: always
+    ports: # TODO REMOVE
+      - "21:21"
+    networks:
+      - inception_backend
+
 volumes:
   web_volume:
     driver: local
