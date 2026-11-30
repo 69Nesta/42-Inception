@@ -15,7 +15,5 @@ COPY src .
 RUN npm run build
 
 # Run it
-EXPOSE 8000
-ENTRYPOINT [ "npx", "serve" ]
-
-
+EXPOSE 8080
+ENTRYPOINT [ "npx", "serve", "-p", "8080" ]
