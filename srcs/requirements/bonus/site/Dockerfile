@@ -7,9 +7,7 @@ RUN apk update && apk upgrade && apk --no-cache add curl bash
 SHELL [ "/bin/bash", "-c" ]
 ENV NVM_DIR=/root/.nvm
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.6/install.sh | bash
-RUN . "$NVM_DIR/nvm.sh" && nvm install 26 && nvm alias default 26
-RUN node -v
-RUN npm -v
+RUN . "$NVM_DIR/nvm.sh" && nvm install 24 && nvm alias default 24
 ENV PATH="$NVM_DIR/versions/node/v26.0.0/bin:$PATH"
 
 # Make working dir
