@@ -17,3 +17,4 @@ claude for website
 https://nodejs.org/fr/download
 https://medium.com/@pvasu3658/guide-to-dockerizing-and-deploying-your-vite-react-app-8ed6eaca002e
 https://forums.docker.com/t/custom-container-name-for-docker-compose/48089/7
+https://www.npmjs.com/package/serve

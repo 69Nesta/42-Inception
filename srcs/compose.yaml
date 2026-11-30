@@ -128,13 +128,12 @@ services:
       - inception_backend
 
   site:
-    container_name: static-site
+    container_name: static-website
+    hostname: static-website
     build:
       context: ./requirements/bonus/site/
       dockerfile: ./Dockerfile
     restart: always
-    ports: # TODO REMOVE
-      - "8080:8080"
     networks:
       - inception_backend
 

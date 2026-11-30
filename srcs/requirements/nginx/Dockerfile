@@ -10,7 +10,7 @@ RUN openssl req -x509 -nodes -sha256 -days 360 \
     -subj "/C=FR/ST=Lyon/L=Lyon/O=42 School/OU=inception/CN=rpetit.42.fr/emailAddress=rpetit@student.42lyon.frs"
 
 RUN mkdir -p /etc/nginx/
-COPY ./conf/nginx.conf /etc/nginx/nginx.conf
+COPY ./conf/*.conf /etc/nginx/
 
 EXPOSE 80 443
 ENTRYPOINT ["nginx", "-g", "daemon off;"]
