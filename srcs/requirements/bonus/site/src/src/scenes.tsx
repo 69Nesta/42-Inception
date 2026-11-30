@@ -61,7 +61,7 @@ export function Host({ h, depth, portalRef }: SceneProps) {
 const pad = (s: string) => s.padEnd(10)
 const BOOT: { t: string; c: string; svc?: string }[] = [
   { t: `${LOGIN}@inception:~/inception$ make`, c: 'cmd' },
-  { t: 'docker compose -f srcs/docker-compose.yml up -d --build', c: 'dim' },
+  { t: 'docker compose -f srcs/compose.yaml up -d --build', c: 'dim' },
   { t: '[+] Building 42.0s (31/31) FINISHED', c: 'dim' },
   { t: ` ✔ Network   ${pad('inception')} Created`, c: 'ok' },
   ...['mariadb', 'redis', 'wordpress', 'nginx', 'ftp', 'adminer', 'site'].map(
