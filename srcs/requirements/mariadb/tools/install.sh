@@ -14,9 +14,6 @@ bind-address=0.0.0.0
 port=3306
 datadir=/var/lib/mysql
 socket=/run/mysqld/mysqld.sock
-
-[client]
-socket=/run/mysqld/mysqld.sock
 EOF
 
 if [ ! -d /var/lib/mysql/mysql ]; then
