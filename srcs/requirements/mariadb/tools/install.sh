@@ -35,7 +35,13 @@ if [ ! -f /var/lib/mysql/.initialized ]; then
     echo -e "${MAGENTA}[INFO]${NC} MariaDB database : '$MARIADB_DATABASE'"
     echo -e "${MAGENTA}[INFO]${NC} MariaDB user : '$MARIADB_USER'"
 
-    mariadb -u root --skip-password <<EOF
+    if mariadb -u root --skip-password -e "SELECT 1" >/dev/null 2>&1; then
+        ROOT_AUTH="--skip-password"
+    else
+        ROOT_AUTH="-p$MARIADB_ROOT_PASSWORD"
+    fi
+
+    mariadb -u root $ROOT_AUTH <<EOF
 CREATE DATABASE IF NOT EXISTS \`$MARIADB_DATABASE\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER IF NOT EXISTS '$MARIADB_USER'@'localhost' IDENTIFIED BY '$MARIADB_PASSWORD';
 CREATE USER IF NOT EXISTS '$MARIADB_USER'@'%' IDENTIFIED BY '$MARIADB_PASSWORD';
@@ -48,8 +54,9 @@ FLUSH PRIVILEGES;
 EOF
 
     touch /var/lib/mysql/.initialized
+    echo -e "${MAGENTA}[INFO]${NC} MariaDB initialization done."
 
-    kill -TERM "$pid"
+    mariadb-admin -u root -p"$MARIADB_ROOT_PASSWORD" shutdown
     wait "$pid" || true
 fi
 
