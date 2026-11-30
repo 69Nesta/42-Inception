@@ -33,9 +33,11 @@ if [ ! -f /var/lib/mysql/.initialized ]; then
     done
 
     if mariadb -u root --skip-password -e "SELECT 1" >/dev/null 2>&1; then
+        unset MYSQL_PWD
         ROOT_AUTH="--skip-password"
     else
-        ROOT_AUTH="-p \"$MARIADB_ROOT_PASSWORD\""
+        export MYSQL_PWD="$MARIADB_ROOT_PASSWORD"
+        ROOT_AUTH=""
     fi
 
     mariadb -u root $ROOT_AUTH <<EOF
@@ -50,9 +52,10 @@ GRANT ALL PRIVILEGES ON \`$MARIADB_DATABASE\`.* TO '$MARIADB_USER'@'%';
 FLUSH PRIVILEGES;
 EOF
 
-    mariadb-admin -u root -p "$MARIADB_ROOT_PASSWORD" shutdown
-    wait $pid || true
     touch /var/lib/mysql/.initialized
+
+    kill -TERM "$pid"
+    wait "$pid" || true
 fi
 
 echo -e "${MAGENTA}[INFO]${NC} MariaDB starting..."
