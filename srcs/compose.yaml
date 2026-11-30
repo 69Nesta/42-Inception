@@ -134,7 +134,7 @@ services:
       dockerfile: ./Dockerfile
     restart: always
     ports: # TODO REMOVE
-      - "21:21"
+      - "8000:8000"
     networks:
       - inception_backend
 
