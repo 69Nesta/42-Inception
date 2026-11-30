@@ -7,6 +7,7 @@ NC='\033[0m'
 mkdir -p /run/mysqld
 chown mysql:mysql /run/mysqld
 
+rm -f /etc/my.cnf /etc/mysql/my.cnf
 mkdir -p /etc/my.cnf.d
 cat > /etc/my.cnf.d/docker.cnf << EOF
 [mysqld]
