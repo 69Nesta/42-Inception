@@ -39,7 +39,7 @@ services:
       - db_volume:/var/lib/mysql
     restart: always
     healthcheck:
-      test: ["CMD-SHELL", "mariadb-admin -p$MARIADB_ROOT_PASSWORD ping --silent 2>/dev/null;"]
+      test: ["CMD-SHELL", "mariadb-admin -p$DB_ROOT_PASSWORD ping --silent 2>/dev/null;"]
       interval: 10s
       retries: 5
       start_period: 30s
