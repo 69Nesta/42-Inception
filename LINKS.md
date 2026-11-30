@@ -11,3 +11,8 @@ https://github.com/cnumr/best-practices-packaged-software/blob/main/.env.example
 https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/
 
 https://www.ionos.fr/digitalguide/hebergement/blogs/installer-wordpress-sur-nginx/
+
+lftp -u ftp_user,ftp_password localhost
+claude for website
+https://nodejs.org/fr/download
+https://medium.com/@pvasu3658/guide-to-dockerizing-and-deploying-your-vite-react-app-8ed6eaca002e
