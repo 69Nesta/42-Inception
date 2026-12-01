@@ -2,8 +2,6 @@ FROM alpine:3.23
 
 RUN	apk update && apk upgrade && apk add --no-cache	\
     openssl \
-    netdata	\
-    curl \
-    vim
+    netdata
 
 ENTRYPOINT [ "exec", "netdata", "-D", "-u", "netdata" ]
