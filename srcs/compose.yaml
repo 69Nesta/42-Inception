@@ -208,7 +208,10 @@ volumes:
 networks:
   inception_frontend:
     driver: bridge
+    name: inception_frontend
   inception_backend:
     driver: bridge
+    name: inception_backend
   inception_monitoring:
     driver: bridge
+    name: inception_monitoring

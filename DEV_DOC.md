@@ -117,8 +117,11 @@ docker exec nginx nginx -t                             # check nginx config
 
 ```sh
 docker network ls
-docker network inspect srcs_inception_backend
+docker network inspect inception_backend
 ```
+
+Networks have an explicit `name:` in `compose.yaml`, so they are not prefixed with the
+Compose project name.
 
 | Network                | Members                                          |
 |------------------------|--------------------------------------------------|
@@ -132,6 +135,9 @@ docker network inspect srcs_inception_backend
 docker volume ls
 docker volume inspect srcs_db_volume
 ```
+
+Volumes have no explicit `name:`, so Docker prefixes them with the Compose project name
+(`srcs`, the folder of `compose.yaml`): `srcs_db_volume` and `srcs_web_volume`.
 
 `make down` keeps the volumes. To reset the data, use `make erase` (destructive).
 
