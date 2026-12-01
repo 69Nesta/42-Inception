@@ -27,6 +27,10 @@ RUN sed -i 's/^listen = .*/listen = 0.0.0.0:9000/' /etc/php85/php-fpm.d/www.conf
 RUN mkdir -p /var/www/html
 WORKDIR /var/www/html
 
+RUN echo -e "${MAGENTA}[Info]${NC} Installing wordpress-cli..."
+RUN curl -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+RUN chmod +x /usr/local/bin/wp
+
 RUN mkdir -p /opt/tools
 COPY tools/entrypoint.sh /opt/tools
 RUN chmod +x /opt/tools/entrypoint.sh

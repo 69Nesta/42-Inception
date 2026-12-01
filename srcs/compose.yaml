@@ -1,6 +1,6 @@
 services:
   nginx:
-    container_name: nginx
+    image: nginx:inception
     build:
       context: ./requirements/nginx/
       dockerfile: ./Dockerfile
@@ -21,11 +21,11 @@ services:
     depends_on:
       wordpress:
         condition: service_healthy
-      site:
+      static-website:
         condition: service_healthy
 
-  db:
-    container_name: mariadb
+  mariadb:
+    image: mariadb:inception
     hostname: database
     environment:
       MARIADB_USER: ${DB_USER:?DB_USER is required}
@@ -39,7 +39,7 @@ services:
       - db_volume:/var/lib/mysql
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "mariadb-admin -p$DB_ROOT_PASSWORD ping --silent 2>/dev/null;"]
+      test: ["CMD-SHELL", "mariadb-admin -p$$DB_ROOT_PASSWORD ping --silent 2>/dev/null;"]
       interval: 10s
       retries: 5
       start_period: 30s
@@ -48,14 +48,15 @@ services:
       - inception_backend
 
   wordpress:
-    container_name: wordpress
+    image: wordpress:inception
     environment:
       # Wordpress database
-      DB_HOST: ${DB_HOST:+database}
+      DB_HOST: ${DB_HOST:-database}
       DB_NAME: ${DB_NAME:?DB_NAME is required}
       DB_USER: ${DB_USER:?DB_USER is required}
       DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
       # Wordpress admin user
+      WORDPRESS_SITE_URL: ${WORDPRESS_SITE_URL:?WORDPRESS_SITE_URL is required}
       WORDPRESS_SITE_TITLE: ${WORDPRESS_SITE_TITLE:?WORDPRESS_SITE_TITLE is required}
       WORDPRESS_ADMIN_USER: ${WORDPRESS_ADMIN_USER:?WORDPRESS_ADMIN_USER is required}
       WORDPRESS_ADMIN_EMAIL: ${WORDPRESS_ADMIN_EMAIL:?WORDPRESS_ADMIN_EMAIL is required}
@@ -89,7 +90,7 @@ services:
       retries: 3
       start_period: 30s
     depends_on:
-      db:
+      mariadb:
         condition: service_healthy
       redis:
         condition: service_healthy
@@ -98,7 +99,7 @@ services:
       - inception_backend
 
   redis:
-    container_name: redis
+    image: redis:inception
     build:
       context: ./requirements/bonus/redis/
       dockerfile: ./Dockerfile
@@ -117,7 +118,7 @@ services:
     environment:
       FTP_USER: ${FTP_USER:?FTP_USER is required}
       FTP_PASSWORD: ${FTP_PASSWORD:?FTP_PASSWORD is required}
-      FTP_UID: 33
+      FTP_UID: 82
     build:
       context: ./requirements/bonus/ftp/
       dockerfile: ./Dockerfile
@@ -130,9 +131,8 @@ services:
     networks:
       - inception_backend
 
-  site:
-    container_name: static-website
-    hostname: static-website
+  static-website:
+    image: static-website:inception
     build:
       context: ./requirements/bonus/site/
       dockerfile: ./Dockerfile
@@ -147,7 +147,7 @@ services:
       - inception_frontend
 
   adminer:
-    container_name: adminer
+    image: adminer:inception
     build:
       context: ./requirements/bonus/adminer/
       dockerfile: ./Dockerfile
@@ -165,7 +165,7 @@ services:
       - inception_backend
 
   netdata:
-    container_name: netdata
+    image: netdata:inception
     build:
       context: ./requirements/bonus/netdata/
       dockerfile: ./Dockerfile

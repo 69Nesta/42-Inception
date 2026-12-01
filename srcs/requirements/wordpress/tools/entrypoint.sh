@@ -4,12 +4,6 @@ set -e
 MAGENTA='\033[0;35m'
 NC='\033[0m'
 
-if [ ! -f /usr/local/bin/wp ]; then
-    echo -e "${MAGENTA}[Info]${NC} Installing wordpress-cli..."
-    curl -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
-fi
-chmod +x /usr/local/bin/wp
-
 if [ ! -f ~/.wp-cli/config.yml ]; then
     echo -e "${MAGENTA}[Info]${NC} Initialzing config of wordpress-cli"
 
@@ -44,7 +38,7 @@ if ! wp core is-installed 2>/dev/null; then
     echo -e "${MAGENTA}[Info]${NC} Installing wordpress..."
 
     wp core install \
-        --url="https://rpetit.42.fr" \
+        --url="$WORDPRESS_SITE_URL" \
         --title="$WORDPRESS_SITE_TITLE" \
         --admin_user="$WORDPRESS_ADMIN_USER" \
         --admin_email="$WORDPRESS_ADMIN_EMAIL" \

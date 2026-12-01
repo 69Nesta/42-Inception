@@ -1,6 +1,6 @@
 FROM alpine:3.23
 
-# Install curl & bash for nvm install
+# Install wget & npm + node
 RUN apk update && apk upgrade && apk add --no-cache nodejs npm wget
 
 # Make working dir

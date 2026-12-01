@@ -4,4 +4,4 @@ RUN	apk update && apk upgrade && apk add --no-cache	\
     openssl \
     netdata
 
-ENTRYPOINT [ "exec", "netdata", "-D", "-u", "netdata" ]
+ENTRYPOINT [ "netdata", "-D", "-u", "netdata" ]

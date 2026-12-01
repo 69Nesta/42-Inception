@@ -7,7 +7,7 @@ RUN openssl req -x509 -nodes -sha256 -days 360 \
     -newkey rsa:2048 \
     -keyout /etc/nginx/ssl/inception_certificat.key \
     -out /etc/nginx/ssl/inception_certificat.crt \
-    -subj "/C=FR/ST=Lyon/L=Lyon/O=42 School/OU=inception/CN=rpetit.42.fr/emailAddress=rpetit@student.42lyon.frs"
+    -subj "/C=FR/ST=Lyon/L=Lyon/O=42 School/OU=inception/CN=rpetit.42.fr/emailAddress=rpetit@student.42lyon.fr"
 
 RUN mkdir -p /etc/nginx/
 COPY ./conf/*.conf /etc/nginx/

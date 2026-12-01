@@ -1,14 +1,14 @@
 all : up
 ARGS ?=
 
-HOME = /home/rpetit
+DATA_DIR = /home/rpetit
 
 VOLUMES = \
-	$(HOME)/data/db_volume \
-	$(HOME)/data/web_volume
+	$(DATA_DIR)/data/db_volume \
+	$(DATA_DIR)/data/web_volume
 
 up: $(VOLUMES)
-	@docker compose -f ./srcs/compose.yaml up --build $(ARGS)
+	@docker compose -f ./srcs/compose.yaml up -d $(ARGS)
 
 start: $(VOLUMES)
 	@docker compose -f ./srcs/compose.yaml start $(ARGS)
@@ -17,7 +17,7 @@ build:
 	@docker compose -f ./srcs/compose.yaml build $(ARGS) --no-cache
 
 down:
-	@docker compose -f ./srcs/compose.yaml down -v $(ARGS)
+	@docker compose -f ./srcs/compose.yaml down $(ARGS)
 
 boom: down
 	@docker compose -f ./srcs/compose.yaml down --rmi all $(ARGS)
@@ -51,4 +51,4 @@ poweroff: down
 $(VOLUMES):
 	@mkdir -p $(VOLUMES)
 
-.PHONY: run build down re
+.PHONY: up start build down boom nuke kvm ssh re erase poweroff
