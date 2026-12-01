@@ -11,31 +11,56 @@ Dockerfile (no ready-made images from Docker Hub, only the `alpine` base image).
 
 The mandatory stack serves a WordPress website over HTTPS:
 
+```mermaid
+flowchart TB
+    user(["Browser / client<br/>rpetit.42.fr → 127.0.0.1"])
+
+    subgraph frontend["inception_frontend"]
+        nginx["nginx<br/>TLSv1.2 / TLSv1.3"]
+        wordpress["wordpress<br/>php-fpm"]
+        site["static-website"]
+    end
+
+    subgraph backend["inception_backend"]
+        mariadb["mariadb"]
+        redis["redis"]
+        proftpd["proftpd"]
+        adminer["adminer"]
+    end
+
+    subgraph monitoring["inception_monitoring"]
+        netdata["netdata"]
+    end
+
+    db_volume[("db_volume<br/>/home/rpetit/data/db_volume")]
+    web_volume[("web_volume<br/>/home/rpetit/data/web_volume")]
+
+    user -- ":443" --> nginx
+    user -. ":80 → 301 to HTTPS" .-> nginx
+    user -. ":21, :50000-50100" .-> proftpd
+    user -. ":8000" .-> adminer
+    user -. ":19999" .-> netdata
+
+    nginx -- "FastCGI :9000" --> wordpress
+    nginx -- "HTTP :8080" --> site
+    wordpress -- ":3306" --> mariadb
+    wordpress -- ":6379" --> redis
+    adminer -- ":3306" --> mariadb
+
+    mariadb --- db_volume
+    wordpress --- web_volume
+    nginx --- web_volume
+    proftpd --- web_volume
 ```
-            host / VM  (rpetit.42.fr → 127.0.0.1)
-                          │ 443 (TLSv1.2 / TLSv1.3)
-                    ┌─────▼─────┐
-                    │   nginx   │──────────────┐  inception_frontend
-                    └─────┬─────┘              │
-                          │ FastCGI :9000      │ HTTP :8080
-                    ┌─────▼─────┐       ┌──────▼─────────┐
-                    │ wordpress │       │ static-website │
-                    │  php-fpm  │       └────────────────┘
-                    └──┬─────┬──┘
-     inception_backend │     │
-                ┌──────▼─┐ ┌─▼─────┐ ┌─────────┐ ┌─────────┐
-                │mariadb │ │ redis │ │ proftpd │ │ adminer │
-                └───┬────┘ └───────┘ └────┬────┘ └─────────┘
-                    │                     │
-             db_volume            web_volume (shared with nginx & wordpress)
-       /home/rpetit/data/db_volume   /home/rpetit/data/web_volume
-```
+
+Solid arrows are the mandatory flow; dotted arrows are the ports opened for bonus services.
+`wordpress` is attached to both `inception_frontend` and `inception_backend`.
 
 ### Services
 
 | Service          | Part      | Role                                                                 | Exposed on host        |
 |------------------|-----------|----------------------------------------------------------------------|------------------------|
-| `nginx`          | mandatory | Only HTTPS entrypoint, TLSv1.2/1.3, reverse proxy to php-fpm and the static site | `443`                  |
+| `nginx`          | mandatory | Only HTTPS entrypoint, TLSv1.2/1.3, reverse proxy to php-fpm and the static site | `443` (+ `80`, redirect only, bonus) |
 | `wordpress`      | mandatory | WordPress + php-fpm 8.5, installed and configured with WP-CLI        | –                      |
 | `mariadb`        | mandatory | MariaDB database for WordPress                                       | –                      |
 | `redis`          | bonus     | Object cache for WordPress (`redis-cache` plugin)                    | –                      |
@@ -143,6 +168,9 @@ wires them together with networks and volumes.
   from the host (`/proc`, `/sys`, Docker socket) and does not need to reach the other
   containers.
 - **Restart policy**: `restart: unless-stopped` so containers come back after a crash.
+- **HTTP → HTTPS redirect (bonus)**: nginx also listens on port `80`, but only to answer
+  `301` to `https://`. No content is ever served over plain HTTP: `443` remains the only
+  real entrypoint, and the bonus part allows opening extra ports.
 - **TLS**: a self-signed certificate is generated at build time with `openssl`; nginx only
   accepts `TLSv1.2` and `TLSv1.3`.
 - **WP-CLI** is used to download, configure and install WordPress, create the two users,
