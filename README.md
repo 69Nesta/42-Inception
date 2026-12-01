@@ -24,9 +24,9 @@ The mandatory stack serves a WordPress website over HTTPS:
                     └──┬─────┬──┘
      inception_backend │     │
                 ┌──────▼─┐ ┌─▼─────┐   ┌─────┐   ┌─────────┐
-                │mariadb │ │ redis │   │ ftp │   │ adminer │
+                │mariadb │ │ redis │ │proftpd│ │ adminer │
                 └───┬────┘ └───────┘   └──┬──┘   └─────────┘
-                    │                     │
+                    │                    │
              db_volume            web_volume (shared with nginx & wordpress)
        /home/rpetit/data/db_volume   /home/rpetit/data/web_volume
 ```
@@ -39,10 +39,10 @@ The mandatory stack serves a WordPress website over HTTPS:
 | `wordpress`      | mandatory | WordPress + php-fpm 8.5, installed and configured with WP-CLI        | –                      |
 | `mariadb`        | mandatory | MariaDB database for WordPress                                       | –                      |
 | `redis`          | bonus     | Object cache for WordPress (`redis-cache` plugin)                    | –                      |
-| `ftp`            | bonus     | ProFTPD server pointing to the WordPress files volume               | `21`, `50000-50100`    |
+| `proftpd`        | bonus     | FTP server pointing to the WordPress files volume                    | `21`, `50000-50100`    |
 | `static-website` | bonus     | Static site (React + Vite, no PHP) served at `inception.42.fr`       | via nginx              |
 | `adminer`        | bonus     | Web UI to manage the MariaDB database                                | `8000`                 |
-| `netdata`        | bonus     | Real-time monitoring of the host and containers (service of choice)  | `19999`                |
+| `netdata`        | bonus     | Real-time monitoring of the host and containers (service of choice), isolated in its own network | `19999`                |
 
 ## Instructions
 
@@ -73,7 +73,7 @@ username must not contain `admin` / `administrator`.
 
 | Command         | Effect                                                                |
 |-----------------|-----------------------------------------------------------------------|
-| `make`/`make up`| Create the data folders and start the stack in the background (images are built if missing) |
+| `make`/`make up`| Create the data folders and (re)build the images and start the stack in the background |
 | `make build`    | Rebuild every image without cache                                     |
 | `make start`    | Start already-created containers                                      |
 | `make down`     | Stop and remove containers and networks                               |
@@ -83,7 +83,7 @@ username must not contain `admin` / `administrator`.
 | `make erase`    | `nuke` + delete the persistent data in `/home/rpetit/data`            |
 
 Extra arguments can be forwarded to Docker Compose with `ARGS`, for example
-`make up ARGS=--build` to force a rebuild before starting.
+`make up ARGS=--force-recreate` to recreate every container.
 
 ### Access
 
@@ -138,8 +138,10 @@ wires them together with networks and volumes.
 - **Healthchecks and `depends_on: condition: service_healthy`**: nginx waits for
   WordPress, which waits for MariaDB and Redis, so services start in the right order.
 - **Two networks**: `inception_frontend` (nginx, wordpress, static site) and
-  `inception_backend` (wordpress, mariadb, redis, ftp, adminer). nginx cannot reach the
-  database directly.
+  `inception_backend` (wordpress, mariadb, redis, proftpd, adminer). nginx cannot reach the
+  database directly. Netdata is alone in `inception_monitoring`: it reads its metrics
+  from the host (`/proc`, `/sys`, Docker socket) and does not need to reach the other
+  containers.
 - **Restart policy**: `restart: unless-stopped` so containers come back after a crash.
 - **TLS**: a self-signed certificate is generated at build time with `openssl`; nginx only
   accepts `TLSv1.2` and `TLSv1.3`.

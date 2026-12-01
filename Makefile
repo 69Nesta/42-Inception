@@ -8,7 +8,7 @@ VOLUMES = \
 	$(DATA_DIR)/data/web_volume
 
 up: $(VOLUMES)
-	@docker compose -f ./srcs/compose.yaml up -d $(ARGS)
+	@docker compose -f ./srcs/compose.yaml up -d --build $(ARGS)
 
 start: $(VOLUMES)
 	@docker compose -f ./srcs/compose.yaml start $(ARGS)
@@ -51,4 +51,4 @@ poweroff: down
 $(VOLUMES):
 	@mkdir -p $(VOLUMES)
 
-.PHONY: up start build down boom nuke kvm ssh re erase poweroff
+.PHONY: all up start build down boom nuke kvm ssh re erase poweroff

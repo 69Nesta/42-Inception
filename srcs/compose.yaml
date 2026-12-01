@@ -1,5 +1,6 @@
 services:
   nginx:
+    container_name: nginx
     image: nginx:inception
     build:
       context: ./requirements/nginx/
@@ -25,6 +26,7 @@ services:
         condition: service_healthy
 
   mariadb:
+    container_name: mariadb
     image: mariadb:inception
     hostname: database
     environment:
@@ -48,6 +50,7 @@ services:
       - inception_backend
 
   wordpress:
+    container_name: wordpress
     image: wordpress:inception
     environment:
       # Wordpress database
@@ -99,6 +102,7 @@ services:
       - inception_backend
 
   redis:
+    container_name: redis
     image: redis:inception
     build:
       context: ./requirements/bonus/redis/
@@ -113,8 +117,9 @@ services:
     networks:
       - inception_backend
 
-  ftp:
-    container_name: ftp
+  proftpd:
+    container_name: proftpd
+    image: proftpd:inception
     environment:
       FTP_USER: ${FTP_USER:?FTP_USER is required}
       FTP_PASSWORD: ${FTP_PASSWORD:?FTP_PASSWORD is required}
@@ -132,6 +137,7 @@ services:
       - inception_backend
 
   static-website:
+    container_name: static-website
     image: static-website:inception
     build:
       context: ./requirements/bonus/site/
@@ -147,6 +153,7 @@ services:
       - inception_frontend
 
   adminer:
+    container_name: adminer
     image: adminer:inception
     build:
       context: ./requirements/bonus/adminer/
@@ -165,6 +172,7 @@ services:
       - inception_backend
 
   netdata:
+    container_name: netdata
     image: netdata:inception
     build:
       context: ./requirements/bonus/netdata/
@@ -180,6 +188,8 @@ services:
     pid: host
     ports:
       - "19999:19999"
+    networks:
+      - inception_monitoring
 
 volumes:
   web_volume:
@@ -199,4 +209,6 @@ networks:
   inception_frontend:
     driver: bridge
   inception_backend:
+    driver: bridge
+  inception_monitoring:
     driver: bridge
