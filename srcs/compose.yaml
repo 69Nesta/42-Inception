@@ -41,7 +41,7 @@ services:
       - db_volume:/var/lib/mysql
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "mariadb-admin -p$$DB_ROOT_PASSWORD ping --silent 2>/dev/null;"]
+      test: ["CMD-SHELL", "mariadb-admin -p$$MARIADB_ROOT_PASSWORD ping --silent 2>/dev/null;"]
       interval: 10s
       retries: 5
       start_period: 30s
@@ -197,13 +197,13 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: ${HOME}/data/web_volume
+      device: ${DATA_DIR:?DATA_DIR is required}/data/web_volume
   db_volume:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: ${HOME}/data/db_volume
+      device: ${DATA_DIR:?DATA_DIR is required}/data/db_volume
 
 networks:
   inception_frontend:

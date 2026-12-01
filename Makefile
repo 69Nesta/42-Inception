@@ -1,7 +1,7 @@
 all : up
 ARGS ?=
 
-DATA_DIR = /home/rpetit
+export DATA_DIR = /home/rpetit
 
 VOLUMES = \
 	$(DATA_DIR)/data/db_volume \
@@ -48,7 +48,10 @@ erase: nuke
 poweroff: down
 	poweroff
 
+compose:
+	docker compose -f ./srcs/compose.yaml $(ARGS)
+
 $(VOLUMES):
 	@mkdir -p $(VOLUMES)
 
-.PHONY: all up start build down boom nuke kvm ssh re erase poweroff
+.PHONY: all up start build down boom nuke kvm ssh re erase poweroff compose
