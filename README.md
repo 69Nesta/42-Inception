@@ -23,10 +23,10 @@ The mandatory stack serves a WordPress website over HTTPS:
                     │  php-fpm  │       └────────────────┘
                     └──┬─────┬──┘
      inception_backend │     │
-                ┌──────▼─┐ ┌─▼─────┐   ┌─────┐   ┌─────────┐
-                │mariadb │ │ redis │ │proftpd│ │ adminer │
-                └───┬────┘ └───────┘   └──┬──┘   └─────────┘
-                    │                    │
+                ┌──────▼─┐ ┌─▼─────┐ ┌─────────┐ ┌─────────┐
+                │mariadb │ │ redis │ │ proftpd │ │ adminer │
+                └───┬────┘ └───────┘ └────┬────┘ └─────────┘
+                    │                     │
              db_volume            web_volume (shared with nginx & wordpress)
        /home/rpetit/data/db_volume   /home/rpetit/data/web_volume
 ```
