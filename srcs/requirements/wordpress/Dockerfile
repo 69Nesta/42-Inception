@@ -28,10 +28,10 @@ RUN mkdir -p /var/www/html
 WORKDIR /var/www/html
 
 RUN mkdir -p /opt/tools
-COPY tools/install.sh /opt/tools
-RUN chmod +x /opt/tools/install.sh
+COPY tools/entrypoint.sh /opt/tools
+RUN chmod +x /opt/tools/entrypoint.sh
 # USER wpuser
 # RUN /opt/tools/install.sh
 
 EXPOSE 9000
-ENTRYPOINT [ "sh", "/opt/tools/install.sh" ]
+ENTRYPOINT [ "sh", "/opt/tools/entrypoint.sh" ]
