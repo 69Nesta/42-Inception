@@ -213,7 +213,6 @@ networks:
   inception_backend:
     driver: bridge
     name: inception_backend
-    internal: true
 
   inception_monitoring:
     driver: bridge
