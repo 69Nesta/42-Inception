@@ -8,7 +8,7 @@ VOLUMES = \
 	$(DATA_DIR)/data/web_volume
 
 up: $(VOLUMES)
-	@docker compose -f ./srcs/compose.yaml up -d --build $(ARGS)
+	@docker compose -f ./srcs/compose.yaml up -d $(ARGS)
 
 start: $(VOLUMES)
 	@docker compose -f ./srcs/compose.yaml start $(ARGS)
