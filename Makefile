@@ -23,7 +23,7 @@ boom: down
 	@docker compose -f ./srcs/compose.yaml down --rmi all $(ARGS)
 
 nuke: boom
-	@docker system prune -af
+	@docker system prune -af --volumes
 
 kvm:
 	@qemu-system-x86_64 \
